@@ -4,26 +4,26 @@
 
 @layer base {
   :root {
-    --background: 24 10% 8%;
+    --background: 24 10% 4%;
     --foreground: 0 0% 100%;
-    --card: 24 10% 10%;
+    --card: 24 10% 7%;
     --card-foreground: 0 0% 100%;
-    --popover: 24 10% 10%;
+    --popover: 24 10% 7%;
     --popover-foreground: 0 0% 100%;
     --primary: 22 93% 61%; /* #F8813D Orange */
     --primary-foreground: 0 0% 100%;
     --secondary: 0 0% 100%;
-    --secondary-foreground: 24 10% 8%;
-    --muted: 24 10% 15%;
-    --muted-foreground: 0 0% 70%;
+    --secondary-foreground: 24 10% 4%;
+    --muted: 24 10% 12%;
+    --muted-foreground: 0 0% 60%;
     --accent: 22 93% 61%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 24 10% 20%;
-    --input: 24 10% 20%;
+    --border: 24 10% 15%;
+    --input: 24 10% 15%;
     --ring: 22 93% 61%;
-    --radius: 1.5rem;
+    --radius: 2rem;
   }
 }
 
@@ -32,7 +32,7 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground selection:bg-primary/30 font-sans;
+    @apply bg-background text-foreground selection:bg-primary/30 font-sans antialiased overflow-x-hidden;
   }
 }
 
@@ -42,4 +42,14 @@
 .hide-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
 }

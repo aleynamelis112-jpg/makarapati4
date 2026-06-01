@@ -1,7 +1,7 @@
 "use client"
 
-import React, { useState } from 'react';
-import { useParams, useRouter } from 'next/navigation';
+import React, { useState, use } from 'react';
+import { useRouter } from 'next/navigation';
 import { ShoppingBag as ShopIcon, Heart as HeartIcon, CheckCircle2 as CheckIcon, MessageCircle as ChatIcon, ArrowLeft as BackIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -9,9 +9,9 @@ import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
 import { PRODUCTS } from '@/lib/constants';
 
-export default function ProductDetailPage() {
-  const params = useParams();
-  const id = params?.id as string;
+export default function ProductDetailPage({ params }: { params: Promise<{ id: string }> }) {
+  const resolvedParams = use(params);
+  const id = resolvedParams.id;
   const router = useRouter();
   const { toast } = useToast();
   const [isFavorite, setIsFavorite] = useState(false);
@@ -35,7 +35,7 @@ export default function ProductDetailPage() {
   };
 
   return (
-    <div className="space-y-12 py-10">
+    <div className="space-y-12 py-10 px-4">
       <Button 
         variant="ghost" 
         onClick={() => router.back()}

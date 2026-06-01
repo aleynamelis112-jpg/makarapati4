@@ -1,131 +1,143 @@
+
 "use client"
 
 import React from 'react';
 import { Phone, Instagram, MessageCircle, Mail, MapPin, ExternalLink, Send } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { CONTACT_INFO } from '@/lib/constants';
+import { motion } from 'framer-motion';
 
 export default function ContactPage() {
   const contactInfo = [
     { 
       label: 'Telefon', 
-      value: '+90 547 571 71 77', 
+      value: CONTACT_INFO.phone, 
       icon: Phone, 
       color: 'bg-blue-500/20 text-blue-400',
-      action: 'tel:+905475717177'
+      action: `tel:${CONTACT_INFO.phone.replace(/\s/g, '')}`
     },
     { 
       label: 'WhatsApp', 
-      value: '+90 547 571 71 77', 
+      value: CONTACT_INFO.phone, 
       icon: MessageCircle, 
       color: 'bg-green-500/20 text-green-400',
-      action: 'https://wa.me/905475717177'
+      action: CONTACT_INFO.whatsapp
     },
     { 
       label: 'Instagram', 
-      value: '@makara.pati', 
+      value: CONTACT_INFO.instagramHandle, 
       icon: Instagram, 
       color: 'bg-pink-500/20 text-pink-400',
-      action: 'https://instagram.com/makara.pati'
+      action: CONTACT_INFO.instagram
     }
   ];
 
   return (
-    <div className="max-w-5xl mx-auto space-y-16 py-12 px-4">
-      <div className="text-center space-y-6">
-        <Badge variant="outline" className="text-primary border-primary/30 px-6 py-2 rounded-full font-black uppercase tracking-[0.3em] text-[10px]">İletişim</Badge>
-        <h1 className="text-5xl md:text-7xl font-black italic uppercase tracking-tighter leading-none">
+    <div className="max-w-6xl mx-auto space-y-24 py-16 px-6">
+      <motion.div 
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="text-center space-y-8"
+      >
+        <Badge variant="outline" className="text-primary border-primary/40 px-8 py-3 rounded-full font-black uppercase tracking-[0.4em] text-[10px]">İletişim Merkezi</Badge>
+        <h1 className="text-6xl md:text-8xl font-black italic uppercase tracking-tighter leading-none">
           BİZE <span className="text-primary">ULAŞIN</span>
         </h1>
-        <p className="text-muted-foreground text-xl max-w-2xl mx-auto font-medium">
-          Dostunuz için en iyi tasarımı birlikte hayal edelim. Sorularınız için 7/24 yanınızdayız.
+        <p className="text-muted-foreground text-xl max-w-3xl mx-auto font-medium leading-relaxed">
+          Dostunuz için en iyi tasarımı birlikte hayal edelim. Sorularınız ve özel siparişleriniz için 7/24 Konya'daki atölyemizden yanınızdayız.
         </p>
-      </div>
+      </motion.div>
 
-      <div className="grid md:grid-cols-3 gap-8">
+      <div className="grid md:grid-cols-3 gap-10">
         {contactInfo.map((info, idx) => (
-          <a key={idx} href={info.action} target="_blank" rel="noopener noreferrer" className="block group">
-            <Card className="bg-white/5 border border-white/5 rounded-[3rem] hover:border-primary/50 transition-all duration-500 shadow-2xl group-hover:translate-y-[-10px]">
-              <CardContent className="p-10 flex flex-col items-center text-center space-y-6">
-                <div className={`p-6 rounded-[2rem] ${info.color} group-hover:scale-110 transition-transform duration-500 shadow-lg`}>
-                  <info.icon className="w-10 h-10" />
+          <motion.a 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: idx * 0.1 }}
+            key={idx} 
+            href={info.action} 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            className="block group"
+          >
+            <Card className="bg-white/[0.03] border border-white/5 rounded-[3.5rem] hover:border-primary/50 transition-all duration-500 shadow-2xl group-hover:translate-y-[-12px]">
+              <CardContent className="p-12 flex flex-col items-center text-center space-y-8">
+                <div className={`p-8 rounded-[2.5rem] ${info.color} group-hover:scale-110 transition-transform duration-500 shadow-lg`}>
+                  <info.icon className="w-12 h-12" />
                 </div>
-                <div className="space-y-2">
-                  <h3 className="text-xl font-black uppercase tracking-tighter">{info.label}</h3>
-                  <p className="text-lg font-bold text-muted-foreground">{info.value}</p>
+                <div className="space-y-3">
+                  <h3 className="text-2xl font-black uppercase tracking-tighter">{info.label}</h3>
+                  <p className="text-xl font-bold text-muted-foreground">{info.value}</p>
                 </div>
-                <Button variant="ghost" size="sm" className="gap-2 text-xs font-black uppercase tracking-[0.2em] text-primary hover:text-primary hover:bg-primary/10">
-                  Bağlan <ExternalLink className="w-3 h-3" />
+                <Button variant="ghost" size="sm" className="gap-3 text-xs font-black uppercase tracking-[0.3em] text-primary hover:text-primary hover:bg-primary/10">
+                  Bağlan <ExternalLink className="w-4 h-4" />
                 </Button>
               </CardContent>
             </Card>
-          </a>
+          </motion.a>
         ))}
       </div>
 
-      <div className="grid lg:grid-cols-2 gap-12 items-start pt-16 border-t border-white/5">
-        <div className="space-y-10">
-          <div className="space-y-4">
-            <h2 className="text-4xl font-black italic uppercase tracking-tighter">ATÖLYEMİZ</h2>
-            <p className="text-muted-foreground text-lg">Makara Pati tasarımları Konya'daki butik atölyemizde sevgiyle üretilmektedir.</p>
+      <div className="grid lg:grid-cols-2 gap-20 items-start pt-24 border-t border-white/5">
+        <div className="space-y-12">
+          <div className="space-y-6">
+            <h2 className="text-5xl font-black italic uppercase tracking-tighter">ATÖLYEMİZ</h2>
+            <p className="text-muted-foreground text-xl leading-relaxed">
+              Makara Pati tasarımları Konya'daki butik atölyemizde sevgiyle ve %100 yerli üretimle hayat bulmaktadır.
+            </p>
           </div>
           
-          <div className="space-y-6">
-            <div className="flex items-center gap-6 bg-white/5 p-6 rounded-[2rem] border border-white/5">
-              <div className="p-4 rounded-2xl bg-primary/20"><MapPin className="w-6 h-6 text-primary" /></div>
+          <div className="space-y-8">
+            <div className="flex items-center gap-8 bg-white/[0.03] p-8 rounded-[2.5rem] border border-white/5">
+              <div className="p-5 rounded-2xl bg-primary/20 shadow-xl"><MapPin className="w-8 h-8 text-primary" /></div>
               <div>
-                <p className="text-xs font-black text-primary uppercase tracking-widest">LOKASYON</p>
-                <p className="text-lg font-bold">Konya / Türkiye</p>
+                <p className="text-xs font-black text-primary uppercase tracking-[0.2em] mb-1">LOKASYON</p>
+                <p className="text-2xl font-bold">{CONTACT_INFO.address}</p>
               </div>
             </div>
             
-            <div className="flex items-center gap-6 bg-white/5 p-6 rounded-[2rem] border border-white/5">
-              <div className="p-4 rounded-2xl bg-primary/20"><Mail className="w-6 h-6 text-primary" /></div>
+            <div className="flex items-center gap-8 bg-white/[0.03] p-8 rounded-[2.5rem] border border-white/5">
+              <div className="p-5 rounded-2xl bg-primary/20 shadow-xl"><Mail className="w-8 h-8 text-primary" /></div>
               <div>
-                <p className="text-xs font-black text-primary uppercase tracking-widest">E-POSTA</p>
-                <p className="text-lg font-bold">makarapati.com@gmail.com</p>
+                <p className="text-xs font-black text-primary uppercase tracking-[0.2em] mb-1">E-POSTA</p>
+                <p className="text-2xl font-bold">{CONTACT_INFO.email}</p>
               </div>
             </div>
           </div>
         </div>
 
-        <div className="bg-white/5 border border-white/5 p-10 rounded-[3.5rem] space-y-8 shadow-2xl">
-          <h3 className="text-2xl font-black italic uppercase tracking-tighter">HIZLI MESAJ</h3>
-          <div className="space-y-4">
-            <div className="space-y-2">
-              <label className="text-[10px] font-black uppercase tracking-widest ml-4">Adınız</label>
-              <input type="text" placeholder="Pati Sahibi" className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 outline-none focus:ring-2 focus:ring-primary/30 transition-all font-bold" />
+        <motion.div 
+          initial={{ opacity: 0, x: 20 }}
+          animate={{ opacity: 1, x: 0 }}
+          className="bg-white/[0.03] border border-white/5 p-12 rounded-[4rem] space-y-10 shadow-2xl relative overflow-hidden"
+        >
+          <div className="absolute top-0 right-0 w-32 h-32 bg-primary/10 blur-[100px]" />
+          <h3 className="text-3xl font-black italic uppercase tracking-tighter">HIZLI MESAJ</h3>
+          <div className="space-y-6">
+            <div className="space-y-3">
+              <label className="text-[11px] font-black uppercase tracking-widest ml-6 text-muted-foreground">Pati Sahibi Adı</label>
+              <input type="text" placeholder="Adınız Soyadınız" className="w-full bg-white/5 border border-white/10 rounded-[1.5rem] px-8 py-5 outline-none focus:ring-2 focus:ring-primary/40 transition-all font-bold text-lg" />
             </div>
-            <div className="space-y-2">
-              <label className="text-[10px] font-black uppercase tracking-widest ml-4">Mesajınız</label>
-              <textarea placeholder="Hayalinizdeki tasarımı anlatın..." className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 outline-none focus:ring-2 focus:ring-primary/30 transition-all font-bold min-h-[150px]" />
+            <div className="space-y-3">
+              <label className="text-[11px] font-black uppercase tracking-widest ml-6 text-muted-foreground">İletişim Adresi</label>
+              <input type="email" placeholder="E-posta veya Telefon" className="w-full bg-white/5 border border-white/10 rounded-[1.5rem] px-8 py-5 outline-none focus:ring-2 focus:ring-primary/40 transition-all font-bold text-lg" />
             </div>
-            <Button className="w-full rounded-[1.5rem] h-16 text-md font-black uppercase tracking-widest shadow-xl gap-3">
-              <Send className="w-5 h-5" /> Gönder
+            <div className="space-y-3">
+              <label className="text-[11px] font-black uppercase tracking-widest ml-6 text-muted-foreground">Hayalinizdeki Tasarım</label>
+              <textarea placeholder="Bize biraz anlatın..." className="w-full bg-white/5 border border-white/10 rounded-[1.5rem] px-8 py-5 outline-none focus:ring-2 focus:ring-primary/40 transition-all font-bold text-lg min-h-[180px]" />
+            </div>
+            <Button className="w-full rounded-[2rem] h-20 text-lg font-black uppercase tracking-widest shadow-2xl gap-4 hover:scale-[1.02] transition-transform">
+              <Send className="w-6 h-6" /> Hemen Gönder
             </Button>
           </div>
-        </div>
+        </motion.div>
       </div>
 
-      <footer className="text-center pt-24 text-muted-foreground text-[10px] font-black uppercase tracking-[0.4em]">
+      <footer className="text-center pt-24 text-muted-foreground text-[10px] font-black uppercase tracking-[0.5em]">
         © 2024 Makara Pati • Konya'da Sevgiyle Üretildi 🐾
       </footer>
     </div>
   );
-}
-
-function Badge({ children, variant, className }: any) {
-  return (
-    <span className={cn(
-      "inline-block px-3 py-1 rounded-full text-sm",
-      variant === 'outline' ? "border border-current" : "",
-      className
-    )}>
-      {children}
-    </span>
-  );
-}
-
-function cn(...inputs: any[]) {
-  return inputs.filter(Boolean).join(' ');
 }
