@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 24 10% 8%;
+    --foreground: 0 0% 100%;
+    --card: 24 10% 10%;
+    --card-foreground: 0 0% 100%;
+    --popover: 24 10% 10%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 22 93% 61%; /* #F8813D Orange */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 100%;
+    --secondary-foreground: 24 10% 8%;
+    --muted: 24 10% 15%;
+    --muted-foreground: 0 0% 70%;
+    --accent: 22 93% 61%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 24 10% 20%;
+    --input: 24 10% 20%;
+    --ring: 22 93% 61%;
+    --radius: 1.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground selection:bg-primary/30 font-sans;
+  }
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
